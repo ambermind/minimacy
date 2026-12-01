@@ -207,9 +207,9 @@ gpt: efi
 	dd if=$(TARGET_IMG) of=$(TARGET_GPT) bs=512 seek=2048 conv=notrunc
 
 gce: gpt
-	cp $(TARGET_GPT) $(IMGDIR)/disk.raw
-	tar --format=oldgnu -Sczf $(IMGDIR)/minimacy-gce.tar.gz $(IMGDIR)/disk.raw
-	rm $(IMGDIR)/disk.raw
+	cp $(TARGET_GPT) disk.raw
+	tar --format=oldgnu -Sczf $(IMGDIR)/minimacy-gce.tar.gz disk.raw
+	rm disk.raw
 
 qcow2: gpt
 	qemu-img convert -f raw -O qcow2 $(TARGET_GPT) $(TARGET_QCOW2)
