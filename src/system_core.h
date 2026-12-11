@@ -19,6 +19,7 @@ int systemBinaryInit(Pkg *system);
 int systemConvertInit(Pkg *system);
 int systemBufferInit(Pkg *system);
 int systemLzwInit(Pkg* system);
+int systemVideoInit(Pkg* system);
 int systemInflateInit(Pkg* system);
 int systemCoreInit(Pkg *system);
 

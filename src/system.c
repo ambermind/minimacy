@@ -3,6 +3,10 @@
 // Minimacy (r) System
 #include"minimacy.h"
 
+#ifndef WITH_VIDEO
+int systemVideoInit(Pkg *system) { (void)system; return 0; }
+#endif
+
 LINT PkgCounter = 1;
 
 Native* NativeDefs[NATIVE_DEF_LENGTH];
@@ -753,6 +757,7 @@ void systemInit(Pkg *system)
 
 	systemLzwInit(system);
 	systemInflateInit(system);
+	systemVideoInit(system);
 
 //	systemMakeAllNatives();
 
