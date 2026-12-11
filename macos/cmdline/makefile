@@ -68,6 +68,7 @@ system_ui.o \
 system_ui_gl.o \
 system_ui_x11.o \
 system_worker.o \
+system_video.o \
 util.o \
 util_2d.o \
 util_bignum.o \
@@ -85,20 +86,20 @@ vm_term.o \
 vm_thread.o \
 vm_types.o )
 
-CFLAG=-O3 -D ON_MACOS_CMDLINE
+CFLAG=-O3 -D ON_MACOS_CMDLINE -DWITH_VIDEO
 
 OBJ= $(CORE)
 LIBS= -lm -lpthread
 
 TARGETX11GL= $(TARGET)X11GL
 LIBSX11GL  = $(LIBS) -lX11 -lXext -framework AudioToolbox -framework CoreFoundation -lGL -lGLU 
-CFLAGX11GL = -O3 -D ON_MACOS_X11GL
+CFLAGX11GL = -O3 -D ON_MACOS_X11GL -DWITH_VIDEO
 LIBDIRX11GL= -L/usr/X11R6/lib
 INCX11GL   = -I/usr/X11R6/include
 
 TARGETX11= $(TARGET)X11
 LIBSX11  = $(LIBS) -lX11 -lXext -framework AudioToolbox -framework CoreFoundation
-CFLAGX11 = -O3 -D ON_MACOS_X11
+CFLAGX11 = -O3 -D ON_MACOS_X11 -DWITH_VIDEO
 LIBDIRX11= -L/usr/X11R6/lib
 INCX11   = -I/usr/X11R6/include
 

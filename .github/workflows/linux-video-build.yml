@@ -1,0 +1,33 @@
+name: Linux video build
+
+on:
+  pull_request:
+  push:
+
+jobs:
+  linux-builds:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential libx11-dev libxext-dev libasound2-dev libgl-dev libglu1-mesa-dev
+      - name: Build Linux command-line target
+        working-directory: unix/linux
+        run: make clean && make nox
+      - name: Build Linux X11 target
+        working-directory: unix/linux
+        run: make clean && make x11
+
+  raspberry-pi-os-arm64:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential libx11-dev libxext-dev libasound2-dev libgl-dev libglu1-mesa-dev
+      - name: Build Raspberry Pi OS 64-bit target on ARM64
+        working-directory: unix/linux
+        run: make clean && make pi
